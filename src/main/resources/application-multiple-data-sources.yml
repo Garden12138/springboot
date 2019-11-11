@@ -1,0 +1,12 @@
+master:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://39.108.168.201:3306/master?useUnicode=true&characterEncoding=UTF-8&useSSL=true
+    username: root
+    password: 669208
+slave:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://39.108.168.201:3306/slave?useUnicode=true&characterEncoding=UTF-8&useSSL=true
+    username: root
+    password: 669208
