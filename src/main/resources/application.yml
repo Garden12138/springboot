@@ -10,7 +10,7 @@ server:
 spring:
   profiles:
   # 环境 dev|test|pro
-    active: dev
+    active: test
   jackson:
     time-zone: GMT+8
     date-format: yyyy-MM-dd HH:mm:ss
@@ -22,6 +22,8 @@ spring:
 #    prefer-ip-address: true
   resources:
     static-locations: classpath:/static/
+  activiti:
+    check-process-definitions: false
 
 mybatis-plus:
   global-config:

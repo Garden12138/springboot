@@ -1,5 +1,6 @@
 package com.garden;
 
+import org.activiti.spring.boot.SecurityAutoConfiguration;
 import org.mybatis.spring.annotation.MapperScan;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -8,7 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 
-@SpringBootApplication(scanBasePackages = "com.garden")
+@SpringBootApplication(scanBasePackages = "com.garden",exclude = SecurityAutoConfiguration.class)
 //@MapperScan({"com.garden.**.mapper"})
 @RestController
 public class SpringbootApplication {
