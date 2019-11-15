@@ -1,4 +1,4 @@
-package com.garden.core.activiti.job;
+package com.garden.core.activiti.test;
 
 import com.garden.SpringbootApplication;
 import lombok.extern.slf4j.Slf4j;
@@ -12,8 +12,6 @@ import org.activiti.engine.task.Task;
 import org.activiti.engine.task.TaskQuery;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.junit4.SpringRunner;
 
@@ -27,7 +25,7 @@ import java.util.List;
 @RunWith(SpringRunner.class)
 @SpringBootTest(classes = SpringbootApplication.class)
 @Slf4j
-public class TestJob {
+public class ApiTest {
 
     @Resource(name = "activitiProcessEngine")
     private ProcessEngine processEngine;
