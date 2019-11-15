@@ -116,6 +116,8 @@
 			<artifactId>activiti-spring-boot-starter-basic</artifactId>
 			<version>6.0.0</version>
 		</dependency>
+
+		<!--添加单元测试-->
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
