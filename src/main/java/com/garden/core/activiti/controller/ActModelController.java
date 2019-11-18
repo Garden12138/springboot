@@ -1,12 +1,10 @@
 package com.garden.core.activiti.controller;
 
+import com.garden.core.activiti.dto.ModelDto;
 import com.garden.core.activiti.service.ActModelService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 /**
  * 模型管理控制器
@@ -20,9 +18,20 @@ public class ActModelController {
     @Autowired
     private ActModelService actModelService;
 
+
+    @PostMapping("/add")
+    public String save(@RequestBody ModelDto modelDto) throws Exception{
+        return actModelService.addModelBy5X(modelDto);
+    }
+
+    /**
+     * 部署
+     * @param modelId
+     * @return
+     */
     @GetMapping("/deploy/{modelId}")
-    public void deploy(@PathVariable("modelId") String modelId){
-        actModelService.deployById(modelId);
+    public String deploy(@PathVariable("modelId") String modelId){
+        return actModelService.deployById(modelId);
     }
 
 }

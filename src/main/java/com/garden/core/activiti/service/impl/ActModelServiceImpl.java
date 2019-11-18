@@ -2,6 +2,9 @@ package com.garden.core.activiti.service.impl;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.garden.core.activiti.common.Constants;
+import com.garden.core.activiti.dto.ModelDto;
 import com.garden.core.activiti.service.ActModelService;
 import lombok.extern.slf4j.Slf4j;
 import org.activiti.bpmn.converter.BpmnXMLConverter;
@@ -18,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 
 /**
@@ -32,8 +36,41 @@ public class ActModelServiceImpl implements ActModelService{
     @Autowired
     private ObjectMapper objectMapper;
 
+
     @Override
-    public void deployById(String id) {
+    public String addModelBy5X(ModelDto modelDto) throws UnsupportedEncodingException {
+        //新建一个空模型
+        Model model = repositoryService.newModel();
+
+        //metaInfo信息
+        ObjectNode metaInfo = objectMapper.createObjectNode();
+        metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_NAME, modelDto.getName());
+        metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_DESCRIPTION, modelDto.getDescription());
+        metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_REVISION, model.getVersion());
+
+        model.setKey(modelDto.getKey());
+        model.setName(modelDto.getName());
+        model.setMetaInfo(metaInfo.toString());
+
+        repositoryService.saveModel(model);
+
+        ObjectNode editorNode = objectMapper.createObjectNode();
+        editorNode.put("id", "canvas");
+        editorNode.put("resourceId", "canvas");
+        ObjectNode stencilset = objectMapper.createObjectNode();
+        stencilset.put("namespace", "http://b3mn.org/stencilset/bpmn2.0#");
+        editorNode.set("stencilset", stencilset);
+        repositoryService.addModelEditorSource(model.getId(), editorNode.toString().getBytes("utf-8"));
+        return model.getId();
+    }
+
+    @Override
+    public String addModelBy6X(ModelDto modelDto) {
+        return null;
+    }
+
+    @Override
+    public String deployById(String id) {
         try {
             Model model = repositoryService.getModel(id);
             //XML文档转化为BpmnModel
@@ -54,6 +91,8 @@ public class ActModelServiceImpl implements ActModelService{
             Deployment deployment = repositoryService.createDeployment().name(model.getName()).addInputStream(processName, in).deploy();
             //查询部署结果
             List<ProcessDefinition> list = repositoryService.createProcessDefinitionQuery().deploymentId(deployment.getId()).list();
+            System.err.println("部署id：" + deployment.getId());
+            System.err.println("部署结果：" + list);
             if (list.size() == 0){
                 throw new Exception("部署失败，没有流程");
             }
@@ -61,6 +100,7 @@ public class ActModelServiceImpl implements ActModelService{
               //直接throw异常 不进行try-catch
 //            throw new Exception("模型图不正确，请检查");
         }
+        return repositoryService.createDeployment().deploy().getId();
     }
 
 }
