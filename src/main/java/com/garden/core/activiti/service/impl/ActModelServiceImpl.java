@@ -38,7 +38,7 @@ public class ActModelServiceImpl implements ActModelService{
 
 
     @Override
-    public String addModelBy5X(ModelDto modelDto) throws UnsupportedEncodingException {
+    public String addModel(ModelDto modelDto) throws UnsupportedEncodingException {
         //新建一个空模型
         Model model = repositoryService.newModel();
 
@@ -64,10 +64,6 @@ public class ActModelServiceImpl implements ActModelService{
         return model.getId();
     }
 
-    @Override
-    public String addModelBy6X(ModelDto modelDto) {
-        return null;
-    }
 
     @Override
     public String deployById(String id) {

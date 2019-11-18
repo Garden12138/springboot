@@ -12,9 +12,5 @@ public class ModelDto {
     private String name;
     private String key;
     private String description;
-    /**
-     * 0为模型，3为App
-     */
-    private Integer modelType;
 
 }
