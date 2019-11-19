@@ -13,7 +13,7 @@ public interface ActModelService {
      * 新增模型
      * @param modelDto
      * @return
-     * @version 5.2.2
+     * @version 5.2.3
      */
     String addModel(ModelDto modelDto) throws UnsupportedEncodingException;
 

@@ -39,21 +39,21 @@ public class ActModelServiceImpl implements ActModelService{
 
     @Override
     public String addModel(ModelDto modelDto) throws UnsupportedEncodingException {
+        //保存模型
         //新建一个空模型
         Model model = repositoryService.newModel();
-
-        //metaInfo信息
+        //封装模型metaInfo信息
         ObjectNode metaInfo = objectMapper.createObjectNode();
         metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_NAME, modelDto.getName());
         metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_DESCRIPTION, modelDto.getDescription());
         metaInfo.put(Constants.MODEL_DATA_JSON_MODEL_REVISION, model.getVersion());
-
+        //设置模型信息[预留多租户字段]
         model.setKey(modelDto.getKey());
         model.setName(modelDto.getName());
         model.setMetaInfo(metaInfo.toString());
-
+        model.setCategory(modelDto.getCategory());
         repositoryService.saveModel(model);
-
+        //保存模型资源
         ObjectNode editorNode = objectMapper.createObjectNode();
         editorNode.put("id", "canvas");
         editorNode.put("resourceId", "canvas");

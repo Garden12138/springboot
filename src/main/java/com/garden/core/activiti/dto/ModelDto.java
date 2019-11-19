@@ -12,5 +12,6 @@ public class ModelDto {
     private String name;
     private String key;
     private String description;
+    private String category;
 
 }

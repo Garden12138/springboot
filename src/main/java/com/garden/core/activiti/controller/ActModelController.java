@@ -19,9 +19,15 @@ public class ActModelController {
     private ActModelService actModelService;
 
 
+    /**
+     * 新增模型
+     * @param modelDto
+     * @return
+     * @throws Exception
+     */
     @PostMapping("/add")
     public String save(@RequestBody ModelDto modelDto) throws Exception{
-        return actModelService.addModelBy5X(modelDto);
+        return actModelService.addModel(modelDto);
     }
 
     /**
