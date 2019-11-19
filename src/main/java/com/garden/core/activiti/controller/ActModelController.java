@@ -1,5 +1,6 @@
 package com.garden.core.activiti.controller;
 
+import com.garden.core.activiti.base.DataResponse;
 import com.garden.core.activiti.dto.ModelDto;
 import com.garden.core.activiti.service.ActModelService;
 import lombok.extern.slf4j.Slf4j;
@@ -26,8 +27,9 @@ public class ActModelController {
      * @throws Exception
      */
     @PostMapping("/add")
-    public String save(@RequestBody ModelDto modelDto) throws Exception{
-        return actModelService.addModel(modelDto);
+    public DataResponse save(@RequestBody ModelDto modelDto) throws Exception{
+        String modelId = actModelService.addModel(modelDto);
+        return new DataResponse(200,"success","新增模型ID为：" + modelId);
     }
 
     /**
