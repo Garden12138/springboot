@@ -1,6 +1,6 @@
 package com.garden.core.activiti.controller;
 
-import com.garden.core.activiti.base.DataResponse;
+import com.garden.core.activiti.base.R;
 import com.garden.core.activiti.dto.ModelDto;
 import com.garden.core.activiti.service.ActModelService;
 import lombok.extern.slf4j.Slf4j;
@@ -27,9 +27,9 @@ public class ActModelController {
      * @throws Exception
      */
     @PostMapping("/add")
-    public DataResponse save(@RequestBody ModelDto modelDto) throws Exception{
+    public R save(@RequestBody ModelDto modelDto) throws Exception{
         String modelId = actModelService.addModel(modelDto);
-        return new DataResponse(200,"success","新增模型ID为：" + modelId);
+        return R.ok("新增模型ID为：" + modelId);
     }
 
     /**
@@ -38,8 +38,9 @@ public class ActModelController {
      * @return
      */
     @GetMapping("/deploy/{modelId}")
-    public String deploy(@PathVariable("modelId") String modelId){
-        return actModelService.deployById(modelId);
+    public R deploy(@PathVariable("modelId") String modelId){
+        String deployId = actModelService.deployById(modelId);
+        return R.ok("部署ID为：" + deployId);
     }
 
 }
