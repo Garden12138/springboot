@@ -29,7 +29,8 @@ public class ActModelController {
     @PostMapping("/add")
     public R save(@RequestBody ModelDto modelDto) throws Exception{
         String modelId = actModelService.addModel(modelDto);
-        return R.ok("新增模型ID为：" + modelId);
+        return R.ok("新增模型ID为：" + modelId + "" +
+                "，在线设计器地址为http://localhost:8081/modeler.html?modelId=" + modelId);
     }
 
     /**
