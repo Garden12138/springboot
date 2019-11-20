@@ -5,11 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.garden.core.activiti.common.Constants;
 import com.garden.core.activiti.dto.ModelDto;
+import com.garden.core.activiti.exception.ActivitiException;
 import com.garden.core.activiti.service.ActModelService;
 import lombok.extern.slf4j.Slf4j;
 import org.activiti.bpmn.converter.BpmnXMLConverter;
 import org.activiti.bpmn.converter.util.InputStreamProvider;
 import org.activiti.bpmn.model.BpmnModel;
+import org.activiti.editor.language.json.converter.BpmnJsonConverter;
 import org.activiti.engine.RepositoryService;
 import org.activiti.engine.impl.util.io.InputStreamSource;
 import org.activiti.engine.repository.Deployment;
@@ -69,32 +71,26 @@ public class ActModelServiceImpl implements ActModelService{
     public String deployById(String id) {
         try {
             Model model = repositoryService.getModel(id);
-            //XML文档转化为BpmnModel
-            byte[] modelEditorSourceBytes = repositoryService.getModelEditorSource(model.getId());
-            InputStream modelEditorSourceIn = new ByteArrayInputStream(modelEditorSourceBytes);
-            InputStreamProvider inputStreamProvider  = new InputStreamSource(modelEditorSourceIn);
+            BpmnJsonConverter jsonConverter = new BpmnJsonConverter();
+            JsonNode editorNode = new ObjectMapper().readTree(repositoryService.getModelEditorSource(model.getId()));
+            BpmnModel bpmnModel = jsonConverter.convertToBpmnModel(editorNode);
             BpmnXMLConverter xmlConverter = new BpmnXMLConverter();
-            BpmnModel bpmnModel = xmlConverter.convertToBpmnModel(inputStreamProvider, true, false, "UTF-8");
-            //BpmnModel转XML流程文档
             byte[] bpmnBytes = xmlConverter.convertToXML(bpmnModel);
 
             String processName = model.getName();
             if (!StringUtils.endsWith(processName, ".bpmn20.xml")){
                 processName += ".bpmn20.xml";
             }
-            //部署模型，产生部署记录以及流程定义记录
+
             ByteArrayInputStream in = new ByteArrayInputStream(bpmnBytes);
             Deployment deployment = repositoryService.createDeployment().name(model.getName()).addInputStream(processName, in).deploy();
-            //查询部署结果
+
             List<ProcessDefinition> list = repositoryService.createProcessDefinitionQuery().deploymentId(deployment.getId()).list();
-            System.err.println("部署id：" + deployment.getId());
-            System.err.println("部署结果：" + list);
             if (list.size() == 0){
-                throw new Exception("部署失败，没有流程");
+                throw new ActivitiException("部署失败，没有流程");
             }
         } catch (Exception e) {
-              //直接throw异常 不进行try-catch
-//            throw new Exception("模型图不正确，请检查");
+            throw new ActivitiException("模型图不正确，请检查", e);
         }
         return repositoryService.createDeployment().deploy().getId();
     }
