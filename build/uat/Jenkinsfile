@@ -1,0 +1,45 @@
+pipeline {
+  agent any
+  stages {
+    stage('compile') {
+      steps {
+        sh '/var/jenkins_home/apache-maven-3.5.4/bin/mvn clean package -Puat -Dmaven.test.skip=true'
+      }
+    }
+    stage('zhengli') {
+      steps {
+        sh 'cp emproject-back/target/emproject-back.jar emproject-back/build/uat/'
+      }
+    }
+    stage('SSH transfer') {
+      steps {
+        sshPublisher(
+          continueOnError: false, failOnError: true,
+          publishers: [
+            sshPublisherDesc(
+              configName: "node-uat",
+              transfers: [
+                sshTransfer(
+                  sourceFiles: "emproject-back/build/uat/*",
+                  removePrefix: "emproject-back/build/uat/",
+                  remoteDirectory: "dockerfile/emproject-back/",
+                  execCommand: "cd /data/dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
+                )
+	          ],
+	          usePromotionTimestamp: false,
+              useWorkspaceInPromotion: false,
+              verbose: false
+            )
+	      ]
+	    )
+	  }
+    }
+  }
+  post {
+     always {
+         script {
+           sh 'echo success'
+           }
+      }
+  }
+}

@@ -1,0 +1,50 @@
+pipeline {
+  agent any
+  stages {
+    stage('compile') {
+      steps {
+        sh 'mvn clean package -Ppro -Dmaven.test.skip=true'
+      }
+    }
+    
+    stage('zhengli') {
+      steps {
+        sh 'cp emproject-back/target/emproject-back.jar emproject-back/build/pro/'
+      }
+    }
+    
+    stage('SSH transfer') {
+      steps {
+        sshPublisher(
+          continueOnError: false, failOnError: true,
+          publishers: [
+            sshPublisherDesc(
+              configName: "Server14",
+              transfers: [
+                sshTransfer(
+                  sourceFiles: "emproject-back/build/pro/*",
+                  removePrefix: "emproject-back/build/pro/",
+                  remoteDirectory: "dockerfile/emproject-back/",
+                  execCommand: "cd dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
+                )
+	          ],
+	          usePromotionTimestamp: false,
+              useWorkspaceInPromotion: false,
+              verbose: false
+            )
+	      ]
+	    )
+	  }
+    }
+  }
+  
+  post {
+    always {
+      step([$class: 'Mailer',
+        notifyEveryUnstableBuild: true,
+        recipients: "zhengyifeng@foreveross.com,yanghui2@foreveross.com,chenqibo@foreveross.com",
+        sendToIndividuals: true
+      ])
+    }
+  }
+}

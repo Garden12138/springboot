@@ -16,7 +16,7 @@ public class SpringbootApplication {
 	@GetMapping("/index")
 	public String test(HttpServletRequest request){
 		String host= request.getHeader("x-forwarded-host");
-		return host + " -- 成功连接！";
+		return host + " -- SpirngBoot成功连接！";
 	}
 
 	public static void main(String[] args) {
