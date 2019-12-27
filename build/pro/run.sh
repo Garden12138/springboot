@@ -1,9 +1,10 @@
 #!/bin/sh
-docker build -t oppein/emproject-back .
-aa=$(docker ps -a|grep emproject-back|awk '{print $1}')
-if [ "$aa" != "" ] ; then
-echo delete $aa ...
-docker rm -f $aa
+docker build -t images/springboot .
+container=$(docker ps -a|grep springboot|awk '{print $1}')
+if [ "$container" != "" ] ; then
+echo delete container $container ...
+docker stop $container
+docker rm -f $container
 fi
-echo run new CONTAINER ...
-docker run -v /etc/timezone:/etc/timezone -v /etc/localtime:/etc/localtime -v /data/logs/emproject-back:/logs -d --add-host bpm.oppein.com:10.10.1.37 --name emproject-back -p 8081:8081 --restart=always oppein/emproject-back
+echo run new container ...
+docker run -v /etc/timezone:/etc/timezone -v /etc/localtime:/etc/localtime -v /data/logs/springboot:/logs -d --name springboot -p 8080:8080 --restart=always images/springboot

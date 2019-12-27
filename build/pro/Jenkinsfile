@@ -7,71 +7,25 @@ pipeline {
       }
     }
     
-    stage('zhengli') {
+    stage('package') {
       steps {
-        sh 'cp emproject-back/target/emproject-back.jar emproject-back/build/pro/'
+        sh 'cp springboot/target/springboot-0.0.1-SNAPSHOT.jar springboot/build/pro/'
       }
     }
     
-    stage('node14-deploy') {
+    stage('node1-deploy') {
       steps {
         sshPublisher(
           continueOnError: false, failOnError: true,
           publishers: [
             sshPublisherDesc(
-              configName: "Server14",
+              configName: "Server1",
               transfers: [
                 sshTransfer(
-                  sourceFiles: "emproject-back/build/pro/*",
-                  removePrefix: "emproject-back/build/pro/",
-                  remoteDirectory: "dockerfile/emproject-back/",
-                  execCommand: "cd dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
-                )
-	          ],
-	          usePromotionTimestamp: false,
-              useWorkspaceInPromotion: false,
-              verbose: false
-            )
-	      ]
-	    )
-	  }
-    }
-    stage('node16-deploy') {
-      steps {
-        sshPublisher(
-          continueOnError: false, failOnError: true,
-          publishers: [
-            sshPublisherDesc(
-              configName: "Server16",
-              transfers: [
-                sshTransfer(
-                  sourceFiles: "emproject-back/build/pro/*",
-                  removePrefix: "emproject-back/build/pro/",
-                  remoteDirectory: "dockerfile/emproject-back/",
-                  execCommand: "cd dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
-                )
-	          ],
-	          usePromotionTimestamp: false,
-              useWorkspaceInPromotion: false,
-              verbose: false
-            )
-	      ]
-	    )
-	  }
-    }
-    stage('node17-deploy') {
-      steps {
-        sshPublisher(
-          continueOnError: false, failOnError: true,
-          publishers: [
-            sshPublisherDesc(
-              configName: "Server17",
-              transfers: [
-                sshTransfer(
-                  sourceFiles: "emproject-back/build/pro/*",
-                  removePrefix: "emproject-back/build/pro/",
-                  remoteDirectory: "dockerfile/emproject-back/",
-                  execCommand: "cd dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
+                  sourceFiles: "springboot/build/pro/*",
+                  removePrefix: "springboot/build/pro/",
+                  remoteDirectory: "dockerfile/springboot/",
+                  execCommand: "cd dockerfile/springboot && chmod +x run.sh && ./run.sh"
                 )
 	          ],
 	          usePromotionTimestamp: false,
@@ -88,7 +42,7 @@ pipeline {
     always {
       step([$class: 'Mailer',
         notifyEveryUnstableBuild: true,
-        recipients: "zhengyifeng@foreveross.com,yanghui2@foreveross.com,chenqibo@foreveross.com",
+        recipients: "847686279@qq.com",
         sendToIndividuals: true
       ])
     }

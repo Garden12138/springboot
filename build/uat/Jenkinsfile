@@ -3,27 +3,29 @@ pipeline {
   stages {
     stage('compile') {
       steps {
-        sh '/var/jenkins_home/apache-maven-3.5.4/bin/mvn clean package -Puat -Dmaven.test.skip=true'
+        sh 'mvn clean package -Puat -Dmaven.test.skip=true'
       }
     }
-    stage('zhengli') {
+    
+    stage('package') {
       steps {
-        sh 'cp emproject-back/target/emproject-back.jar emproject-back/build/uat/'
+        sh 'cp springboot/target/springboot-0.0.1-SNAPSHOT.jar springboot/build/uat/'
       }
     }
-    stage('SSH transfer') {
+    
+    stage('node1-deploy') {
       steps {
         sshPublisher(
           continueOnError: false, failOnError: true,
           publishers: [
             sshPublisherDesc(
-              configName: "node-uat",
+              configName: "Server1",
               transfers: [
                 sshTransfer(
-                  sourceFiles: "emproject-back/build/uat/*",
-                  removePrefix: "emproject-back/build/uat/",
-                  remoteDirectory: "dockerfile/emproject-back/",
-                  execCommand: "cd /data/dockerfile/emproject-back && chmod +x run.sh && ./run.sh"
+                  sourceFiles: "springboot/build/uat/*",
+                  removePrefix: "springboot/build/uat/",
+                  remoteDirectory: "dockerfile/springboot/",
+                  execCommand: "cd dockerfile/springboot && chmod +x run.sh && ./run.sh"
                 )
 	          ],
 	          usePromotionTimestamp: false,
@@ -35,11 +37,14 @@ pipeline {
 	  }
     }
   }
+  
   post {
-     always {
-         script {
-           sh 'echo success'
-           }
-      }
+    always {
+      step([$class: 'Mailer',
+        notifyEveryUnstableBuild: true,
+        recipients: "847686279@qq.com",
+        sendToIndividuals: true
+      ])
+    }
   }
 }
