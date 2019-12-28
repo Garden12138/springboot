@@ -3,7 +3,6 @@ pipeline {
   stages {
     stage('compile') {
       steps {
-        sh 'source /etc/profile'
         sh 'mvn clean package -Ppro -Dmaven.test.skip=true'
       }
     }
