@@ -9,7 +9,7 @@ pipeline {
     
     stage('package') {
       steps {
-        sh 'cp springboot/target/springboot-0.0.1-SNAPSHOT.jar springboot/build/pro/'
+        sh 'cp target/springboot-0.0.1-SNAPSHOT.jar springboot/build/pro/'
       }
     }
     
@@ -22,8 +22,8 @@ pipeline {
               configName: "Server1",
               transfers: [
                 sshTransfer(
-                  sourceFiles: "springboot/build/pro/*",
-                  removePrefix: "springboot/build/pro/",
+                  sourceFiles: "build/pro/*",
+                  removePrefix: "build/pro/",
                   remoteDirectory: "dockerfile/springboot/",
                   execCommand: "cd dockerfile/springboot && chmod +x run.sh && ./run.sh"
                 )
