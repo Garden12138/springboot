@@ -25,7 +25,7 @@ pipeline {
                   sourceFiles: "build/pro/*",
                   removePrefix: "build/pro/",
                   remoteDirectory: "dockerfile/springboot/",
-                  execCommand: "cd dockerfile/springboot && chmod +x run.sh && ./run.sh"
+                  execCommand: "cd data/dockerfile/springboot && chmod +x run.sh && ./run.sh"
                 )
 	          ],
 	          usePromotionTimestamp: false,
