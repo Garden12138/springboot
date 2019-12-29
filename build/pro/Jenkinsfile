@@ -24,7 +24,7 @@ pipeline {
                 sshTransfer(
                   sourceFiles: "build/pro/*",
                   removePrefix: "build/pro/",
-                  remoteDirectory: "data/dockerfile/springboot/",
+                  remoteDirectory: "dockerfile/springboot/",
                   execCommand: "cd data/dockerfile/springboot && chmod a+x run.sh && ./run.sh"
                 )
 	          ],
