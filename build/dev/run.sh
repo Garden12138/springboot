@@ -7,4 +7,4 @@ docker stop $container
 docker rm -f $container
 fi
 echo run new container ...
-docker run -v /etc/timezone:/etc/timezone -v /etc/localtime:/etc/localtime -v /data/logs/springboot:/logs -d --name springboot -p 8080:8080 --restart=always images/springboot
+docker run -v /etc/timezone:/etc/timezone -v /etc/localtime:/etc/localtime -v /data/logs/springboot:/logs -d --name springboot -p 8081:8081 --restart=always images/springboot

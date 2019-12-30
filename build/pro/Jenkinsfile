@@ -37,14 +37,4 @@ pipeline {
 	  }
     }
   }
-  
-  post {
-    always {
-      step([$class: 'Mailer',
-        notifyEveryUnstableBuild: true,
-        recipients: "847686279@qq.com",
-        sendToIndividuals: true
-      ])
-    }
-  }
 }
