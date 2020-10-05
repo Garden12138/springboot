@@ -1,5 +1,6 @@
 package com.garden.interceptor;
 
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
@@ -10,9 +11,14 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
+    @Bean
+    public InterceptorOne getInterceptorOne() {
+        return new InterceptorOne();
+    }
+
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(new InterceptorOne()).addPathPatterns("/index");
+        registry.addInterceptor(getInterceptorOne()).addPathPatterns("/index");
         registry.addInterceptor(new InterceptorTwo()).addPathPatterns("/index");
     }
 

@@ -1,7 +1,9 @@
 package com.garden.filter;
 
+import com.garden.service.TestService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
@@ -20,6 +22,9 @@ public class FilterOne implements Filter {
 
     public static final Logger LOGGER = LoggerFactory.getLogger(FilterOne.class);
 
+    @Autowired
+    private TestService testService;
+
 
     @Override
     public void init(FilterConfig filterConfig) throws ServletException {
@@ -29,6 +34,7 @@ public class FilterOne implements Filter {
     @Override
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException {
         LOGGER.info("容器应对请求时使用过滤器" + "FilterOne" + "===> Filter 处理中");
+        testService.test();
         LOGGER.info("容器应对请求时使用过滤器" + "FilterOne" + "===> Filter 处理完毕，准备执行下一个拦截器");
         filterChain.doFilter(servletRequest,servletResponse);
     }
