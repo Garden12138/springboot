@@ -1,7 +1,9 @@
 package com.garden.stream;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -69,6 +71,17 @@ public class StreamBaseOp<T> {
         return collection.stream().map(mapper);
     }
 
+    /**
+     * 先将层级关系铺平,再加工Stream中的值，最后将加工后的值以新的Stream返回
+     * @param collection
+     * @param mapper
+     * @param <T>
+     * @return
+     */
+    public static<T> Stream flatMap(Collection<T> collection, Function mapper) {
+        return collection.stream().flatMap(mapper);
+    }
+
     public static void main(String[] args) {
         System.err.println(">>> Matching...");
         boolean anyMatch = StreamBaseOp.anyMatch(Arrays.asList("s2", "s3"),element -> element.contains("s1"));
@@ -85,6 +98,31 @@ public class StreamBaseOp<T> {
         Stream<String> map = StreamBaseOp.map(Arrays.asList("s1", "s2"),element -> {return element + "-map";});
         System.err.println(">>> Result..." + " map:" + map.collect(Collectors.toList()));
 
+        System.err.println(">>> FlatMap...");
+        BookCase bookCaseA = new BookCase("bookCaseA");
+        List<String> bookCaseABooks = new ArrayList<>();
+        bookCaseABooks.add("book-1");
+        bookCaseABooks.add("book-2");
+        bookCaseA.setBooks(bookCaseABooks);
+        BookCase bookCaseB = new BookCase("bookCaseB");
+        List<String> bookCaseBBooks = new ArrayList<>();
+        bookCaseBBooks.add("book-3");
+        bookCaseBBooks.add("book-4");
+        bookCaseB.setBooks(bookCaseBBooks);
+        List<BookCase> bookCases = new ArrayList<>();
+        bookCases.add(bookCaseA);
+        bookCases.add(bookCaseB);
+        Stream<String> flatMap = StreamBaseOp.flatMap(bookCases,object -> {
+            BookCase bookCase = (BookCase) object;
+            List<String> newBooks = new ArrayList<>();
+            for (String book : bookCase.getBooks()) {
+                book += " new!";
+                newBooks.add(book);
+            }
+            bookCase.setBooks(newBooks);
+            return bookCase.getBooks().stream();
+        });
+        System.err.println(">>> Result..." + " flatMap:" + flatMap.collect(Collectors.toList()));
     }
 
 }
