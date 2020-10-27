@@ -3,6 +3,8 @@ package com.garden.stream;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Stream基础操作类
@@ -44,6 +46,17 @@ public class StreamBaseOp<T> {
         return collection.stream().noneMatch(predicate);
     }
 
+    /**
+     * 根据断言条件过滤集合数据流
+     * @param collection
+     * @param predicate
+     * @param <T>
+     * @return
+     */
+    public static<T> Stream<T> filter(Collection<T> collection, Predicate<? super T> predicate) {
+        return collection.stream().filter(predicate);
+    }
+
     public static void main(String[] args) {
         System.err.println(">>> Matching...");
         boolean anyMatch = StreamBaseOp.anyMatch(Arrays.asList("s2", "s3"),element -> element.contains("s1"));
@@ -51,6 +64,9 @@ public class StreamBaseOp<T> {
         boolean noneMatch = StreamBaseOp.noneMatch(Arrays.asList("s1", "s3"),element -> element.contains("s1"));
         System.err.println(">>> Result..." +
                 " anyMatch:" + anyMatch + " allMatch:" + allMatch + " noneMatch:" + noneMatch);
+        System.err.println(">>> Filtering...");
+        Stream<String> filter = StreamBaseOp.filter(Arrays.asList("s1", "s2"),element -> element.contains("s1"));
+        System.err.println(">>> Result..." + " filter:" + filter.collect(Collectors.toList()));
     }
 
 }
