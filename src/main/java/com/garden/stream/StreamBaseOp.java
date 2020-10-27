@@ -1,12 +1,10 @@
 package com.garden.stream;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
+import java.util.*;
 import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -95,6 +93,17 @@ public class StreamBaseOp<T> {
         return collection.stream().reduce(identity,accumulator);
     }
 
+    /**
+     * 将集合数据流转换为指定集合类型
+     * @param stream
+     * @param collector
+     * @param <T>
+     * @return
+     */
+    public static<T> Collection<T> collect(Stream<T> stream, Collector collector) {
+        return (Collection<T>) stream.collect(collector);
+    }
+
     public static void main(String[] args) {
         System.err.println(">>> Matching...");
         boolean anyMatch = StreamBaseOp.anyMatch(Arrays.asList("s2", "s3"),element -> element.contains("s1"));
@@ -141,7 +150,9 @@ public class StreamBaseOp<T> {
         Integer reduce = StreamBaseOp.reduce(Arrays.asList(1,2,3),0, (a,b) -> a + b);
         System.err.println(">>> Result..." + " reduce:" + reduce);
 
-
+        System.err.println(">>> Collecting...");
+        Set<Integer> collect = (Set<Integer>) StreamBaseOp.collect(Arrays.asList(1, 2).stream(),Collectors.toSet());
+        System.err.println(">>> Result..." + " collect:" + collect);
     }
 
 }
