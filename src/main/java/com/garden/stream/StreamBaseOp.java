@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
+import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
@@ -82,6 +83,18 @@ public class StreamBaseOp<T> {
         return collection.stream().flatMap(mapper);
     }
 
+    /**
+     * 将集合数据以指定值为起始值进行累计数值运算
+     * @param collection
+     * @param identity
+     * @param accumulator
+     * @param <T>
+     * @return
+     */
+    public static<T> T reduce(Collection<T> collection,T identity, BinaryOperator<T> accumulator) {
+        return collection.stream().reduce(identity,accumulator);
+    }
+
     public static void main(String[] args) {
         System.err.println(">>> Matching...");
         boolean anyMatch = StreamBaseOp.anyMatch(Arrays.asList("s2", "s3"),element -> element.contains("s1"));
@@ -123,6 +136,12 @@ public class StreamBaseOp<T> {
             return bookCase.getBooks().stream();
         });
         System.err.println(">>> Result..." + " flatMap:" + flatMap.collect(Collectors.toList()));
+
+        System.err.println(">>> Reduction...");
+        Integer reduce = StreamBaseOp.reduce(Arrays.asList(1,2,3),0, (a,b) -> a + b);
+        System.err.println(">>> Result..." + " reduce:" + reduce);
+
+
     }
 
 }
