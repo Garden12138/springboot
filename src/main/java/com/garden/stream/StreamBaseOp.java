@@ -153,6 +153,20 @@ public class StreamBaseOp<T> {
         System.err.println(">>> Collecting...");
         Set<Integer> collect = (Set<Integer>) StreamBaseOp.collect(Arrays.asList(1, 2).stream(),Collectors.toSet());
         System.err.println(">>> Result..." + " collect:" + collect);
+
+        Stream<Integer> stream = Stream.of(1, 2, 3, 4, 5, 6, 7, 8, 9, 10);
+        stream.filter(i -> i <= 5).forEach(i -> System.err.print(i + " "));
+        System.err.println();
+        CustomerStream.of(stream,i -> i <= 5).forEach(i -> System.err.print(i + " "));
+        System.err.println();
+        CustomerForEach.forEach(stream, (i, breaker) -> {
+            if (i > 5 ) {
+                breaker.stop();
+            } else {
+                System.err.print(i + " ");
+            }
+        });
+        System.err.println();
     }
 
 }
