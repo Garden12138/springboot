@@ -1,0 +1,26 @@
+package com.garden.service;
+
+import com.garden.entity.User;
+import com.garden.mapper.UserMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * @author Garden
+ * @date: 2024/10/30 16:51
+ */
+@Service
+public class PropagationService {
+
+    @Autowired
+    private UserMapper userMapper;
+
+    @Transactional(propagation = Propagation.REQUIRED, rollbackFor = RuntimeException.class)
+    public void saveAndThrowRuntimeExceptionByRequiredPropagation(User user) {
+        userMapper.insert(user);
+        throw new RuntimeException("saveAndThrowRuntimeExceptionByRequiredPropagation happened...");
+    }
+
+}
