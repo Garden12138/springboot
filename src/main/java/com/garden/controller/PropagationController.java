@@ -38,6 +38,7 @@ public class PropagationController {
      */
     @PostMapping("/required/noExistTransaction")
     public String requiredNoExistTransaction(@RequestBody User user) {
+        user.setId(1000L);
         propagationService.saveAndThrowRuntimeExceptionByRequiredPropagation(user);
         return "success";
     }
@@ -54,8 +55,53 @@ public class PropagationController {
     @PostMapping("/required/existTransaction")
     @Transactional
     public String requiredExistTransaction(@RequestBody User user) {
+        user.setId(1000L);
         userMapper.insert(user);
-        propagationService.saveAndThrowRuntimeExceptionByRequiredPropagation(user);
+        try {
+            user.setId(1001L);
+            propagationService.saveAndThrowRuntimeExceptionByRequiredPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
+        return "success";
+    }
+
+    /**
+     * requiredNew传播机制-事务不存在则创建新的事务-插入回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/requiredNew/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/requiredNew/noExistTransaction")
+    public String requiredNewNoExistTransaction(@RequestBody User user) {
+        user.setId(1002L);
+        propagationService.saveAndThrowRuntimeExceptionByRequiredNewPropagation(user);
+        return "success";
+    }
+
+    /**
+     * requiredNew传播机制-事务存在则先挂起，然后创建新的事务-前者不回滚，后者回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/requiredNew/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/requiredNew/existTransaction")
+    @Transactional
+    public String requiredNewExistTransaction(@RequestBody User user) {
+        user.setId(1002L);
+        userMapper.insert(user);
+        try {
+            user.setId(1003L);
+            propagationService.saveAndThrowRuntimeExceptionByRequiredNewPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
         return "success";
     }
 

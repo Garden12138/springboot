@@ -5,7 +5,7 @@
 
 
     <insert id="insert">
-        INSERT INTO t_user (`USER_NAME`, `AGE`) VALUES (#{user.userName}, #{user.age})
+        INSERT INTO t_user (`ID`,`USER_NAME`, `AGE`) VALUES (#{user.id}, #{user.userName}, #{user.age})
     </insert>
 
 </mapper>
