@@ -183,4 +183,43 @@ public class PropagationController {
         throw new RuntimeException("notSupportedExistTransaction happened...");
     }
 
+    /**
+     * mandatory传播机制-事务不存在，抛出异常
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/mandatory/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/mandatory/noExistTransaction")
+    public String mandatoryNoExistTransaction(@RequestBody User user) {
+        user.setId(1012L);
+        propagationService.saveAndThrowRuntimeExceptionByMandatoryPropagation(user);
+        return "success";
+    }
+
+    /**
+     * mandatory传播机制-事务存在则使用已存在事务-两次插入都回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/mandatory/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/mandatory/existTransaction")
+    @Transactional
+    public String mandatoryExistTransaction(@RequestBody User user) {
+        user.setId(1013L);
+        userMapper.insert(user);
+        try {
+            user.setId(1014L);
+            propagationService.saveAndThrowRuntimeExceptionByMandatoryPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
+        return "success";
+    }
+
 }
