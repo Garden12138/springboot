@@ -222,4 +222,39 @@ public class PropagationController {
         return "success";
     }
 
+    /**
+     * never传播机制-事务不存在则不使用事务-插入不回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/never/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/never/noExistTransaction")
+    public String neverNoExistTransaction(@RequestBody User user) {
+        user.setId(1015L);
+        propagationService.saveAndThrowRuntimeExceptionByNeverPropagation(user);
+        return "success";
+    }
+
+    /**
+     * never传播机制-事务存在则抛出异常-前者插入回滚，后者抛出异常
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/never/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/never/existTransaction")
+    @Transactional
+    public String neverExistTransaction(@RequestBody User user) {
+        user.setId(1016L);
+        userMapper.insert(user);
+        user.setId(1017L);
+        propagationService.saveByNeverPropagation(user);
+        return "success";
+    }
+
 }

@@ -47,4 +47,15 @@ public class PropagationService {
         throw new RuntimeException("saveAndThrowRuntimeExceptionByMandatoryPropagation happened...");
     }
 
+    @Transactional(propagation = Propagation.NEVER, rollbackFor = RuntimeException.class)
+    public void saveAndThrowRuntimeExceptionByNeverPropagation(User user) {
+        userMapper.insert(user);
+        throw new RuntimeException("saveAndThrowRuntimeExceptionByNeverPropagation happened...");
+    }
+
+    @Transactional(propagation = Propagation.NEVER, rollbackFor = RuntimeException.class)
+    public void saveByNeverPropagation(User user) {
+        userMapper.insert(user);
+    }
+
 }
