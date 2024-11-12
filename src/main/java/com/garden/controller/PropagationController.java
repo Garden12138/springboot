@@ -55,10 +55,10 @@ public class PropagationController {
     @PostMapping("/required/existTransaction")
     @Transactional
     public String requiredExistTransaction(@RequestBody User user) {
-        user.setId(1000L);
+        user.setId(1001L);
         userMapper.insert(user);
         try {
-            user.setId(1001L);
+            user.setId(1002L);
             propagationService.saveAndThrowRuntimeExceptionByRequiredPropagation(user);
         } catch (Exception e) {
             System.out.println("捕获异常，防止内部异常影响观察结果！");
@@ -77,7 +77,7 @@ public class PropagationController {
      */
     @PostMapping("/requiredNew/noExistTransaction")
     public String requiredNewNoExistTransaction(@RequestBody User user) {
-        user.setId(1002L);
+        user.setId(1003L);
         propagationService.saveAndThrowRuntimeExceptionByRequiredNewPropagation(user);
         return "success";
     }
@@ -94,11 +94,50 @@ public class PropagationController {
     @PostMapping("/requiredNew/existTransaction")
     @Transactional
     public String requiredNewExistTransaction(@RequestBody User user) {
-        user.setId(1002L);
+        user.setId(1004L);
         userMapper.insert(user);
         try {
-            user.setId(1003L);
+            user.setId(1005L);
             propagationService.saveAndThrowRuntimeExceptionByRequiredNewPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
+        return "success";
+    }
+
+    /**
+     * support传播机制-事务不存在则不使用事务-插入不回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/supports/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/supports/noExistTransaction")
+    public String supportsNoExistTransaction(@RequestBody User user) {
+        user.setId(1006L);
+        propagationService.saveAndThrowRuntimeExceptionBySupportsPropagation(user);
+        return "success";
+    }
+
+    /**
+     * support传播机制-事务存在则使用已存在事务-两次插入都回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/supports/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/supports/existTransaction")
+    @Transactional
+    public String supportsExistTransaction(@RequestBody User user) {
+        user.setId(1007L);
+        userMapper.insert(user);
+        try {
+            user.setId(1008L);
+            propagationService.saveAndThrowRuntimeExceptionBySupportsPropagation(user);
         } catch (Exception e) {
             System.out.println("捕获异常，防止内部异常影响观察结果！");
         }

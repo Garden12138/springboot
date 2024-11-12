@@ -29,4 +29,10 @@ public class PropagationService {
         throw new RuntimeException("saveAndThrowRuntimeExceptionByRequiredNewPropagation happened...");
     }
 
+    @Transactional(propagation = Propagation.SUPPORTS, rollbackFor = RuntimeException.class)
+    public void saveAndThrowRuntimeExceptionBySupportsPropagation(User user) {
+        userMapper.insert(user);
+        throw new RuntimeException("saveAndThrowRuntimeExceptionBySupportsPropagation happened...");
+    }
+
 }
