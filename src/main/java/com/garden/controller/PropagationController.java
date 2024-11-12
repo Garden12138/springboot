@@ -296,4 +296,41 @@ public class PropagationController {
         return "success";
     }
 
+    /**
+     * requiredNew传播机制-死锁
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/requiredNewLock/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     * 个人猜想：首先外层事务新增1021记录但未提交（requiredNew传播机制使外层事务挂起），内层事务新增1021记录时触发行锁，由于外层事务一直未提交未释放锁，所以内层事务会一直等待锁直至超时。
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/requiredNewLock/existTransaction")
+    @Transactional
+    public String requiredNewLockExistTransaction(@RequestBody User user) {
+        user.setId(1021L);
+        userMapper.insert(user);
+        propagationService.saveAndThrowRuntimeExceptionByRequiredNewPropagation(user);
+        return "success";
+    }
+
+    /**
+     * nested传播机制-不死锁
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/nestedLock/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     * 个人猜想：外层事务与内层事务同属一个事务（因为内层事务可以读取外层事务未提交的1022记录数据，所以内层事务在新增1022记录会抛出重复主键的异常）
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/nestedLock/existTransaction")
+    @Transactional
+    public String nestedLockExistTransaction(@RequestBody User user) {
+        user.setId(1022L);
+        userMapper.insert(user);
+        propagationService.saveAndThrowRuntimeExceptionByNestedPropagation(user);
+        return "success";
+    }
+
 }
