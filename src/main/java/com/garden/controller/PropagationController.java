@@ -106,7 +106,7 @@ public class PropagationController {
     }
 
     /**
-     * support传播机制-事务不存在则不使用事务-插入不回滚
+     * supports传播机制-事务不存在则不使用事务-插入不回滚
      *
      * curl -X POST http://localhost:8081/springboot/propagation/supports/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
      *
@@ -122,7 +122,7 @@ public class PropagationController {
     }
 
     /**
-     * support传播机制-事务存在则使用已存在事务-两次插入都回滚
+     * supports传播机制-事务存在则使用已存在事务-两次插入都回滚
      *
      * curl -X POST http://localhost:8081/springboot/propagation/supports/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
      *
@@ -142,6 +142,45 @@ public class PropagationController {
             System.out.println("捕获异常，防止内部异常影响观察结果！");
         }
         return "success";
+    }
+
+    /**
+     * notSupported传播机制-事务不存在则不使用事务-插入不回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/notSupported/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/notSupported/noExistTransaction")
+    public String notSupportedNoExistTransaction(@RequestBody User user) {
+        user.setId(1009L);
+        propagationService.saveAndThrowRuntimeExceptionByNotSupportedPropagation(user);
+        return "success";
+    }
+
+    /**
+     * notSupported传播机制-事务存在则先挂起事务，不使用事务运行，最后恢复事务-前者插入回滚，后者插入不回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/notSupported/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/notSupported/existTransaction")
+    @Transactional
+    public String notSupportedExistTransaction(@RequestBody User user) {
+        user.setId(1010L);
+        userMapper.insert(user);
+        try {
+            user.setId(1011L);
+            propagationService.saveAndThrowRuntimeExceptionByNotSupportedPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
+        throw new RuntimeException("notSupportedExistTransaction happened...");
     }
 
 }
