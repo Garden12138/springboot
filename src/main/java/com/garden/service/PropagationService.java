@@ -53,9 +53,15 @@ public class PropagationService {
         throw new RuntimeException("saveAndThrowRuntimeExceptionByNeverPropagation happened...");
     }
 
-    @Transactional(propagation = Propagation.NEVER, rollbackFor = RuntimeException.class)
+    @Transactional(propagation = Propagation.NESTED, rollbackFor = RuntimeException.class)
     public void saveByNeverPropagation(User user) {
         userMapper.insert(user);
+    }
+
+    @Transactional(propagation = Propagation.NESTED, rollbackFor = RuntimeException.class)
+    public void saveAndThrowRuntimeExceptionByNestedPropagation(User user) {
+        userMapper.insert(user);
+        throw new RuntimeException("saveAndThrowRuntimeExceptionByNestedPropagation happened...");
     }
 
 }

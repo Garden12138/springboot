@@ -257,4 +257,43 @@ public class PropagationController {
         return "success";
     }
 
+    /**
+     * nested传播机制-事务不存在则创建新的事务-插入回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/nested/noExistTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/nested/noExistTransaction")
+    public String nestedNoExistTransaction(@RequestBody User user) {
+        user.setId(1018L);
+        propagationService.saveAndThrowRuntimeExceptionByNestedPropagation(user);
+        return "success";
+    }
+
+    /**
+     * nested传播机制-事务存在则先挂起，然后嵌套新的事务-前者不回滚，后者回滚
+     *
+     * curl -X POST http://localhost:8081/springboot/propagation/nested/existTransaction -H 'Content-Type: application/json' -d '{"userName": "Daemon", "age": 10}'
+     *
+     * @param user
+     * @return
+     * @throws IOException
+     */
+    @PostMapping("/nested/existTransaction")
+    @Transactional
+    public String nestedExistTransaction(@RequestBody User user) {
+        user.setId(1019L);
+        userMapper.insert(user);
+        try {
+            user.setId(1020L);
+            propagationService.saveAndThrowRuntimeExceptionByNestedPropagation(user);
+        } catch (Exception e) {
+            System.out.println("捕获异常，防止内部异常影响观察结果！");
+        }
+        return "success";
+    }
+
 }
