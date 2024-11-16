@@ -31,4 +31,16 @@ public class IsolationController {
         return isolationService.readUnCommit(id);
     }
 
+    /**
+     * 读已提交事务级别-前后多（两）次读取的数据不一样
+     *
+     * curl -X GET http://localhost:8081/springboot/isolation/readCommit?id=1019
+     * @param id
+     * @return
+     */
+    @GetMapping("/readCommit")
+    public User readCommit(@RequestParam("id") Long id) {
+        return isolationService.readCommit(id);
+    }
+
 }

@@ -8,7 +8,7 @@
         INSERT INTO t_user (`ID`,`USER_NAME`, `AGE`) VALUES (#{user.id}, #{user.userName}, #{user.age})
     </insert>
 
-    <select id="selectById" resultType="com.garden.entity.User">
+    <select id="selectById" resultType="com.garden.entity.User" flushCache="true" useCache="false">
         SELECT * FROM  t_user WHERE id = #{id}
     </select>
 
