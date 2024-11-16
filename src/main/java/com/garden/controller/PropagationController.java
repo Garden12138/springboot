@@ -19,7 +19,7 @@ import java.io.IOException;
  * @date: 2024/10/30 16:36
  */
 @RestController
-@RequestMapping("/propagation/")
+@RequestMapping("/propagation")
 public class PropagationController {
 
     @Autowired

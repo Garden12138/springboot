@@ -13,4 +13,6 @@ public interface UserMapper {
 
     void insert(@Param("user") User user);
 
+    User selectById(@Param("id") Long id);
+
 }
