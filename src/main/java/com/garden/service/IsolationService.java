@@ -38,4 +38,26 @@ public class IsolationService {
         log.info("{} after another transaction update", user.toString());
         return user;
     }
+
+    @Transactional(isolation = Isolation.REPEATABLE_READ)
+    public User repeatableRead(Long id) {
+        User user = userMapper.selectById(id);
+        log.info("User-1020 is {}", user);
+        try {
+            log.info("another transaction doing insert User-1020...");
+            Thread.sleep(30 * 1000);
+            log.info("this transaction doing insert User-1020...");
+            User iu = new User();
+            iu.setId(1020L);
+            iu.setUserName("Daemon");
+            iu.setAge(19);
+            userMapper.insert(iu);
+        } catch (Exception e) {
+            log.error("this transaction doing insert happen exception: {}", e.getMessage());
+        }
+        user = userMapper.selectById(id);
+        log.info("User-1020 is {} again", user);
+        return user;
+    }
+
 }

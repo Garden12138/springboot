@@ -43,4 +43,16 @@ public class IsolationController {
         return isolationService.readCommit(id);
     }
 
+    /**
+     * 读已提交事务级别-前后多（两）次读取的数据不存在，但实际存在
+     *
+     * curl -X GET http://localhost:8081/springboot/isolation/repeatableRead?id=1020
+     * @param id
+     * @return
+     */
+    @GetMapping("/repeatableRead")
+    public User repeatableRead(@RequestParam("id") Long id) {
+        return isolationService.repeatableRead(id);
+    }
+
 }
