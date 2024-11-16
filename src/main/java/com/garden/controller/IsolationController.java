@@ -55,4 +55,17 @@ public class IsolationController {
         return isolationService.repeatableRead(id);
     }
 
+
+    /**
+     * 序列化事务级别-前次读取数据不存在，插入成功后读取数据存在，另外的事务在等待且执行时抛出重复键的异常
+     *
+     * curl -X GET http://localhost:8081/springboot/isolation/serializable?id=1020
+     * @param id
+     * @return
+     */
+    @GetMapping("/serializable")
+    public User serializable(@RequestParam("id") Long id) {
+        return isolationService.serializable(id);
+    }
+
 }
