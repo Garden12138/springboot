@@ -67,6 +67,7 @@ public abstract class SessionConnectedHandler extends AbstractBusinessHandler {
                     while (cnt > 0 && tmptotal.get() > 0) {
                         List<Promise<BaseMessage>> futures = null;
                         ChannelFuture chfuture = null;
+                        // TODO 发送处，可能需要从消息队列获取需发送的短信信息
                         BaseMessage msg = createTestReq(UUID.randomUUID().toString());
                         //测试专用，每个发送方法调一次
                         int mod = tmptotal.get()  % 3;

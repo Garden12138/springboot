@@ -33,6 +33,14 @@ public class SpringbootApplicationTests {
 
     private static final Logger logger = LoggerFactory.getLogger(SpringbootApplicationTests.class);
 
+    /**
+     * client --> server
+     * 理论上是支持server --> client 链路的report传输，关键点应该还是在handler，需要研究一下：
+     *   CMPPMessageReceiveHandler参考CMPPResponseSenderHandler
+     *   CMPPSessionConnectedHandler需要重写@Override channelRead()方法
+     *
+     * @throws Exception
+     */
     @Test
     public void testCMPPEndpoint() throws Exception {
         ResourceLeakDetector.setLevel(ResourceLeakDetector.Level.ADVANCED);
@@ -93,7 +101,7 @@ public class SpringbootApplicationTests {
         client.setReSendFailMsg(false); //默认为false ,发送request是否保存在本地磁盘。如果为true，当进程关闭后，本地磁盘会保存未收到response的消息，当进程再次启动框架自动读取消息并发送。可能造成消息重复发送
         client.setSupportLongmsg(EndpointEntity.SupportLongMessage.BOTH);  //是否支持长短信的自动拆分和拼接
         List<BusinessHandlerInterface> clienthandlers = new ArrayList<BusinessHandlerInterface>();
-        clienthandlers.add(new CMPPSessionConnectedHandler(10000));  //在这个handler里发送短信
+        clienthandlers.add(new CMPPSessionConnectedHandler(1));  //在这个handler里发送短信，发送条数！！！
         client.setBusinessHandlerSet(clienthandlers);
 
         manager.addEndpointEntity(client); // 将客户端端口添加至端口管理器

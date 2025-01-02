@@ -80,6 +80,8 @@ public abstract class MessageReceiveHandler extends AbstractBusinessHandler {
 
     @Override
     public void channelRead(final ChannelHandlerContext ctx, final Object msg) throws Exception {
+        // TODO 接收处
+        logger.info("receive: {}", msg.toString());
         if(msg instanceof LongSMSMessage) {
             logger.debug("receive : {}",((LongSMSMessage)msg).getUniqueLongMsgId());
             if(((LongSMSMessage) msg).getFragments()!=null) {
