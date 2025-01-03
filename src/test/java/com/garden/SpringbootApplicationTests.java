@@ -70,7 +70,7 @@ public class SpringbootApplicationTests {
 //		child.setWriteLimit(200);
 //		child.setReadLimit(200);
         List<BusinessHandlerInterface> serverhandlers = new ArrayList<BusinessHandlerInterface>();
-        serverhandlers.add(new CMPPMessageReceiveHandler()); //在这个handler里接收短信
+        serverhandlers.add(new CMPPResponseSenderHandler()); //在这个handler里接收短信
         child.setBusinessHandlerSet(serverhandlers);
         server.addchild(child);
 

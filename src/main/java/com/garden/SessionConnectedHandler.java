@@ -164,7 +164,9 @@ public abstract class SessionConnectedHandler extends AbstractBusinessHandler {
         return ret;
     }
 
+    @Override
     public void channelRead(final ChannelHandlerContext ctx, Object msg) throws Exception {
+        logger.info("receive report from server：{}", msg.toString());
         if(msg instanceof BaseMessage) {
             BaseMessage base = (BaseMessage)msg;
             if(base.isResponse()) {
