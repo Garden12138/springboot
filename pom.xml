@@ -113,6 +113,7 @@
 
 	</dependencies>
 
+	<!-- 默认构建 -->
 	<build>
 		<plugins>
 			<plugin>
@@ -121,5 +122,72 @@
 			</plugin>
 		</plugins>
 	</build>
+
+<!--	&lt;!&ndash; 生成代码仓库提交ID以及时间戳构建  &ndash;&gt;-->
+<!--	<build>-->
+<!--		<plugins>-->
+<!--			<plugin>-->
+<!--				<groupId>pl.project13.maven</groupId>-->
+<!--				<artifactId>git-commit-id-plugin</artifactId>-->
+<!--				<version>2.2.4</version>-->
+<!--				<executions>-->
+<!--					<execution>-->
+<!--						<goals>-->
+<!--							<goal>revision</goal>-->
+<!--						</goals>-->
+<!--					</execution>-->
+<!--				</executions>-->
+<!--				<configuration>-->
+<!--					&lt;!&ndash; 使properties扩展到整个maven bulid 周期-->
+<!--                    Ref: https://github.com/ktoso/maven-git-commit-id-plugin/issues/280 &ndash;&gt;-->
+<!--					<injectAllReactorProjects>true</injectAllReactorProjects>-->
+<!--					&lt;!&ndash;日期格式;默认值:dd.MM.yyyy '@' HH:mm:ss z;&ndash;&gt;-->
+<!--					<dateFormat>yyyyMMddHHmmss</dateFormat>-->
+<!--					&lt;!&ndash;,构建过程中,是否打印详细信息;默认值:false;&ndash;&gt;-->
+<!--					<verbose>true</verbose>-->
+<!--					&lt;!&ndash;是否生成"git.properties"文件;默认值:false;&ndash;&gt;-->
+<!--					<generateGitPropertiesFile>true</generateGitPropertiesFile>-->
+<!--					&lt;!&ndash; ".git"文件路径;默认值:${project.basedir}/.git; ..表示上一级&ndash;&gt;-->
+<!--					<dotGitDirectory>${project.basedir}/.git</dotGitDirectory>-->
+<!--					<gitDescribe>-->
+<!--						&lt;!&ndash;提交操作ID显式字符长度,最大值为:40;默认值:7;0代表特殊意义;&ndash;&gt;-->
+<!--						<abbrev>7</abbrev>-->
+<!--						&lt;!&ndash;构建触发时,代码有修改时(即"dirty state"),添加指定后缀;默认值:"";&ndash;&gt;-->
+<!--						<dirty>-dirty</dirty>-->
+<!--					</gitDescribe>-->
+<!--				</configuration>-->
+<!--			</plugin>-->
+<!--		</plugins>-->
+<!--		<finalName>${name}-${git.commit.id.abbrev}-${git.build.time}</finalName>-->
+<!--	</build>-->
+
+<!--	&lt;!&ndash; 只生成时间戳构建 &ndash;&gt;-->
+<!--	<build>-->
+<!--		<plugins>-->
+<!--			<plugin>-->
+<!--				<groupId>org.codehaus.mojo</groupId>-->
+<!--				<artifactId>build-helper-maven-plugin</artifactId>-->
+<!--				<version>3.0.0</version>-->
+<!--				<executions>-->
+<!--					<execution>-->
+<!--						<id>timestamp-property</id>-->
+<!--						<goals>-->
+<!--							<goal>timestamp-property</goal>-->
+<!--						</goals>-->
+<!--					</execution>-->
+<!--				</executions>-->
+<!--				<configuration>-->
+<!--					<name>current.time</name>-->
+<!--					<pattern>yyyyMMddHHmmss</pattern>-->
+<!--					<timeZone>GMT+8</timeZone>-->
+<!--					<fileSet/>-->
+<!--					<regex/>-->
+<!--					<source/>-->
+<!--					<value/>-->
+<!--				</configuration>-->
+<!--			</plugin>-->
+<!--		</plugins>-->
+<!--		<finalName>${name}-${current.time}</finalName>-->
+<!--	</build>-->
 
 </project>
